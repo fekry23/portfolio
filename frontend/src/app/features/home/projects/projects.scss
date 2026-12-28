@@ -136,6 +136,8 @@ figure + figure {
     width: 100%;
     min-width: 50rem;
     height: auto;
+    // Looks the same, but stops Angular's image size warning (NG0913) while the popup is closed.
+    object-fit: cover;
     padding: 0.75rem;
     background: #fff;
   }
