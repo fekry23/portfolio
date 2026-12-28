@@ -122,15 +122,9 @@ li {
   border-radius: 2rem;
   font-size: 1rem;
 
-  img,
   svg {
     width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  // Helm's own dark blue can't be seen on a dark page
-  svg {
-    fill: light-dark(#0f1689, #fff);
+    fill: var(--accent);
   }
 }
 
@@ -156,10 +150,9 @@ li {
 // Phones: everything on the first screen fits above the browser's own bars.
 @media (max-width: 40rem) {
   section {
-    padding-block: 1rem 24svh;
+    padding-block: 1rem 17svh;
   }
 
-  // Small, beside the icons
   div {
     column-gap: 1.25rem;
 
@@ -172,17 +165,15 @@ li {
     align-items: end;
   }
 
+  // Beside the icons. It takes the height the text leaves free, so the arrow stays on screen.
   .portrait {
     grid-row: 1;
-    align-self: start;
-    width: 4rem;
-    margin-bottom: 0.5rem;
-    padding: 0;
+    width: clamp(4rem, 83svh - 27.5rem, 10rem);
+    margin-bottom: 0.75rem;
+  }
 
-    &::before,
-    &::after {
-      content: none; // too small for the frame and dots
-    }
+  .about {
+    font-size: 1rem;
   }
 
   ul {

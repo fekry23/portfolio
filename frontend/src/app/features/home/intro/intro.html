@@ -13,17 +13,14 @@
     <h1 class="huge">Fekry Saharudin</h1>
     <p class="medium">DevOps Engineer in Kuala Lumpur</p>
     <p class="about">
-      I build platforms that run where the internet doesn’t. I started out as a full-stack
-      developer, so I care about making deployments simple for the teams I work with.
+      I build Kubernetes platforms that run where the internet doesn’t, and the pipelines behind
+      them. I started out as a full-stack developer, so I care about making deployments simple and
+      secure for the teams I work with.
     </p>
     <ul aria-label="Main tools">
       @for (skill of skills; track skill.name) {
         <li>
-          @if (skill.logo) {
-            <img [src]="skill.logo" alt="" width="20" height="20" />
-          } @else {
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
-          }
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
           {{ skill.name }}
         </li>
       }

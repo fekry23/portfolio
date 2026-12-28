@@ -50,6 +50,7 @@ button {
   aspect-ratio: 16 / 10;
   padding: clamp(1rem, 3vw, 2.25rem);
   background: #f1f1f1;
+  border-radius: 1rem;
 
   img {
     width: 100%;
@@ -99,6 +100,7 @@ dialog {
   padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem;
   background: var(--bg);
   border: 0;
+  border-radius: 1rem;
   outline: none;
   color: var(--text);
   overscroll-behavior: contain;

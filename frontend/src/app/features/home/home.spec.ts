@@ -27,7 +27,7 @@ describe('Home page', () => {
   it('shows the main tools with their logos on the first screen', () => {
     const tools = [...page.querySelectorAll('#home li')];
     expect(tools.length).toBe(6);
-    for (const tool of tools) expect(tool.querySelector('img[src], path[d]')).not.toBeNull();
+    for (const tool of tools) expect(tool.querySelector('path')!.getAttribute('d')).toBeTruthy();
   });
 
   it('opens the latest job, then all or none with the button', async () => {

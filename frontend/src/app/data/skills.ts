@@ -94,12 +94,7 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** The few shown on the first screen. The colored logos are from devicon (MIT). */
-export const mainSkills: { name: string; logo?: string; icon?: string }[] = [
-  { name: 'Kubernetes', logo: 'logos/kubernetes.svg' },
-  { name: 'Helm', icon: siHelm.path }, // drawn in code, so it can be white in dark mode
-  { name: 'Docker', logo: 'logos/docker.svg' },
-  { name: 'Jenkins', logo: 'logos/jenkins.svg' },
-  { name: 'Azure DevOps', logo: 'logos/azure-devops.svg' },
-  { name: 'Linux', logo: 'logos/linux.webp' },
-];
+/** The few shown on the first screen, in this order. Names must match the list above. */
+export const mainSkills = ['Kubernetes', 'Helm', 'Docker', 'Jenkins', 'Azure DevOps', 'Linux'].map(
+  (name) => skillGroups.flatMap((group) => group.skills).find((skill) => skill.name === name)!,
+);
