@@ -13,7 +13,7 @@ export interface Project {
   status: 'Live' | 'In progress' | 'Planned';
   summary: string;
   tools: string[];
-  /** Smaller picture for the gallery, in public/diagrams. */
+  /** Smaller picture for the gallery, in public/diagrams: the first diagram without its notes, about 1280 x 800. */
   preview: string;
   diagrams: Diagram[];
   repoUrl?: string;
@@ -45,21 +45,21 @@ export const projects: Project[] = [
     summary:
       'A small app that checks websites and sends an alert when one goes down. It will run on Amazon EKS, with Argo CD deploying every change from Git.',
     tools: ['EKS', 'Argo CD', 'Helm', 'Terraform', 'GitHub Actions'],
-    preview: 'uptime-deployment-flow-preview.webp',
+    preview: 'uptime-aws-network-preview.webp',
     diagrams: [
-      {
-        file: 'uptime-deployment-flow.webp',
-        caption: 'How a code change gets deployed',
-        alt: 'A push starts GitHub Actions, which scans and builds an image, pushes it to ECR and updates the GitOps repo. Argo CD watches that repo and deploys the app to dev and prod on EKS.',
-        width: 2570,
-        height: 1123,
-      },
       {
         file: 'uptime-aws-network.webp',
         caption: 'The AWS network it runs in',
         alt: 'Visitors enter a VPC through an internet gateway and a load balancer, which sends traffic to one EKS node running the app and Argo CD. A second subnet is in another zone.',
         width: 2090,
         height: 1512,
+      },
+      {
+        file: 'uptime-deployment-flow.webp',
+        caption: 'How a code change gets deployed',
+        alt: 'A push starts GitHub Actions, which scans and builds an image, pushes it to ECR and updates the GitOps repo. Argo CD watches that repo and deploys the app to dev and prod on EKS.',
+        width: 2570,
+        height: 1123,
       },
     ],
   },

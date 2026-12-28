@@ -17,7 +17,7 @@ export class Header {
     { id: 'education', name: 'Education' },
     { id: 'contact', name: 'Contact' },
   ];
-  /** The top menu only shows on the home screen, or on phones where space is tight. */
+  /** The top menu only shows on the home screen, or on phones behind the burger button. */
   protected readonly menu = this.sections.slice(1);
   protected readonly scrolled = signal(false);
   protected readonly current = signal('');

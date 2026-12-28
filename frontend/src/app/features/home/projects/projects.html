@@ -17,11 +17,11 @@
         <p>{{ project.summary }}</p>
         <p class="quiet">{{ project.tools.join(', ') }}</p>
         <p class="actions">
-          <button type="button" (click)="viewer.showModal()">
-            {{ project.diagrams.length > 1 ? 'View diagrams' : 'View diagram' }}
-          </button>
+          <button type="button" (click)="viewer.showModal()">View architecture</button>
           @if (project.repoUrl) {
             <a [href]="project.repoUrl">View code</a>
+          } @else {
+            <span class="quiet">Code coming soon</span>
           }
         </p>
 

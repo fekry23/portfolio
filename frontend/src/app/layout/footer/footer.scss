@@ -10,5 +10,10 @@
 .links {
   display: flex;
   gap: 1.5rem;
-  padding-block: 2rem clamp(4rem, 9vw, 7rem);
+  padding-block: 1.5rem clamp(3.5rem, 9vw, 6.5rem);
+
+  // Tall enough to tap with a thumb
+  a {
+    padding-block: 0.5rem;
+  }
 }

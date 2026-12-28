@@ -23,8 +23,11 @@ button {
   color: inherit;
   cursor: pointer;
 
-  &:hover {
-    color: var(--accent);
+  // Touch screens would keep the hover color after a tap
+  @media (hover: hover) {
+    &:hover {
+      color: var(--accent);
+    }
   }
 }
 
@@ -38,9 +41,29 @@ svg {
 }
 
 header nav {
+  position: static;
   display: flex;
   gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
   font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+}
+
+.burger {
+  display: none;
+  margin-inline: 0 -0.625rem;
+}
+
+.cross,
+header:has(nav:popover-open) .bars {
+  display: none;
+}
+
+header:has(nav:popover-open) .cross {
+  display: inline;
 }
 
 header a {
@@ -54,13 +77,6 @@ header a {
 
 [aria-current] {
   color: var(--accent);
-}
-
-// Phones have no room for every name.
-@media (max-width: 40rem) {
-  header [href='#education'] {
-    display: none;
-  }
 }
 
 // Back to top. Matches the round arrow on the first screen, and shows after scrolling.
@@ -91,6 +107,40 @@ header a {
 :host(:not(.scrolled)) .top {
   visibility: hidden;
   opacity: 0;
+}
+
+// Phones: the menu opens under the bar with the burger button.
+@media (max-width: 40rem) {
+  .burger {
+    display: block;
+  }
+
+  header nav:not(:popover-open) {
+    display: none;
+  }
+
+  .top {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.625rem;
+  }
+}
+
+// Not limited to phones, so it stays tidy if the phone is turned while open.
+header nav:popover-open {
+  position: fixed;
+  inset: var(--header) 0 auto;
+  display: grid;
+  gap: 0;
+  width: auto;
+  padding: 0.75rem var(--gutter) 1.25rem;
+  background: var(--bg);
+  font-size: 1.375rem;
+
+  &::backdrop {
+    inset: var(--header) 0 0;
+    background: rgb(0 0 0 / 50%);
+  }
 }
 
 .side {

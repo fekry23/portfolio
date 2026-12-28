@@ -27,7 +27,7 @@ describe('Home page', () => {
   it('shows the main tools with their logos on the first screen', () => {
     const tools = [...page.querySelectorAll('#home li')];
     expect(tools.length).toBe(6);
-    for (const tool of tools) expect(tool.querySelector('path')!.getAttribute('d')).toBeTruthy();
+    for (const tool of tools) expect(tool.querySelector('img[src], path[d]')).not.toBeNull();
   });
 
   it('opens the latest job, then all or none with the button', async () => {
@@ -71,6 +71,17 @@ describe('Home page', () => {
     header.querySelector('button')!.click();
     expect(root.classList.contains('light')).toBe(false);
     expect(localStorage.getItem('theme')).toBe('dark');
+  });
+
+  it('opens the phone menu with the burger button and closes it after picking a section', () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
+    const header = fixture.nativeElement as HTMLElement;
+    const menu = header.querySelector<HTMLElement>('header nav')!;
+    expect(header.querySelector('.burger')!.getAttribute('popovertarget')).toBe(menu.id);
+    menu.hidePopover = vi.fn(); // jsdom has no popovers
+    menu.querySelector('a')!.click();
+    expect(menu.hidePopover).toHaveBeenCalledOnce();
   });
 
   it('swaps the top menu for the side dashes after scrolling', async () => {

@@ -7,9 +7,20 @@
       />
     </svg>
   </button>
-  <nav aria-label="Main">
+  <button class="burger" type="button" aria-label="Menu" popovertarget="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="bars" d="M3 6h18M3 12h18M3 18h18" />
+      <path class="cross" d="M5 5l14 14M19 5 5 19" />
+    </svg>
+  </button>
+  <!-- A popover on phones: tapping outside or pressing Escape closes it. Wider screens always show it. -->
+  <nav #panel id="menu" popover aria-label="Main">
     @for (section of menu; track section.id) {
-      <a [href]="'#' + section.id" [attr.aria-current]="section.id === current() || null">
+      <a
+        [href]="'#' + section.id"
+        [attr.aria-current]="section.id === current() || null"
+        (click)="panel.hidePopover()"
+      >
         {{ section.name }}
       </a>
     }

@@ -5,7 +5,16 @@
 
 .gallery {
   display: grid;
-  gap: 4rem 2.5rem;
+  gap: 0 2.5rem;
+  margin-bottom: -4rem; // cancels the space under the last row of cards
+}
+
+// Preview, name, summary, tools and links each share a row, so cards side by side line up.
+article {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  padding-bottom: 4rem;
 }
 
 article > p {
@@ -35,8 +44,9 @@ button {
 // The same light panel in dark mode, because the diagrams are drawn in dark ink.
 .preview {
   display: grid;
-  place-items: center;
+  grid-template-rows: minmax(0, 1fr); // the picture fits the panel, never stretches it
   width: 100%;
+  min-height: 0;
   aspect-ratio: 16 / 10;
   padding: clamp(1rem, 3vw, 2.25rem);
   background: #f1f1f1;
@@ -56,16 +66,29 @@ button {
 
 .heading {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0 1.5rem;
+  gap: 1.5rem;
   margin-top: 1.25rem;
+
+  p {
+    white-space: nowrap;
+  }
 }
 
 .actions {
   display: flex;
   gap: 1.5rem;
+}
+
+article > .actions {
+  margin-top: 0.25rem;
+}
+
+// Tall enough to tap with a thumb
+.actions > *,
+.bar button {
+  padding-block: 0.5rem;
 }
 
 dialog {
@@ -93,7 +116,7 @@ dialog {
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 1.25rem;
+  padding-block: 0.75rem;
   background: var(--bg);
 }
 
