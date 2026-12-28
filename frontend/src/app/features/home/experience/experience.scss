@@ -1,0 +1,202 @@
+.jobs {
+  position: relative;
+}
+
+// Sits on the same line as the section name, on the right.
+button {
+  position: absolute;
+  right: -0.75rem;
+  bottom: calc(100% + 1rem);
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: 0;
+  color: var(--quiet);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+    border-radius: 0.5rem;
+  }
+}
+
+// A line down the left links the jobs, with a dot beside each company name.
+details {
+  --dot: calc(0.9rem + var(--large) * 0.49); // middle of the first line of the name
+
+  position: relative;
+  padding-left: clamp(1.625rem, 4vw, 3rem);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    background: color-mix(in srgb, var(--quiet) 45%, var(--bg));
+  }
+
+  &:first-of-type::before {
+    top: var(--dot);
+  }
+
+  &:last-of-type::before {
+    bottom: auto;
+    height: var(--dot);
+  }
+
+  &::after {
+    top: calc(var(--dot) - 6px);
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--bg);
+    border: 2px solid var(--quiet);
+    border-radius: 50%;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  &[open]::after {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-inline: -0.75rem;
+  padding: 0.9rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--quiet);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+
+  // Shows for keyboard users only
+  &:focus-visible {
+    outline-width: 1.5px;
+    outline-offset: 0;
+  }
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+
+  // Plus when closed, minus when open
+  .dates::after {
+    content: '+';
+    display: inline-block;
+    width: 1.5rem;
+    text-align: right;
+  }
+}
+
+h3 {
+  transition: color 0.2s;
+}
+
+[open] > summary {
+  color: var(--text);
+
+  h3 {
+    color: var(--accent);
+  }
+
+  .dates::after {
+    content: '\2212';
+  }
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 1.25rem 4rem;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+ul {
+  display: grid;
+  gap: 2.25rem;
+}
+
+li {
+  max-width: 34rem;
+}
+
+h4 {
+  margin-bottom: 0.4rem;
+  text-wrap: balance;
+}
+
+@media (min-width: 60rem) {
+  .body {
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+
+  ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary,
+  h3,
+  details::details-content {
+    transition: none;
+  }
+}
+
+.title,
+.dates {
+  display: block;
+}
+
+@media (min-width: 60rem) {
+  summary p {
+    text-align: right;
+  }
+}
+
+// Phones: the title always goes under the company, however short the name is.
+@media (max-width: 40rem) {
+  summary p {
+    flex-basis: 100%;
+  }
+}

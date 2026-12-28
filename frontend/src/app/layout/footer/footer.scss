@@ -1,0 +1,14 @@
+.huge a {
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+
+  &:hover {
+    text-decoration-thickness: 0.09em;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  padding-block: 2rem clamp(4rem, 9vw, 7rem);
+}

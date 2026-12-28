@@ -1,0 +1,135 @@
+:host {
+  display: contents;
+}
+
+header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding-inline: var(--gutter);
+  background: var(--bg);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+}
+
+button {
+  margin-left: -0.625rem;
+  padding: 0.625rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+svg {
+  display: block;
+  width: 1.5rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+header nav {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+}
+
+header a {
+  padding-block: 0.625rem;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+[aria-current] {
+  color: var(--accent);
+}
+
+.side {
+  display: none;
+}
+
+// Computers: once the visitor scrolls, the bar fades out and the side dashes fade in.
+// Smaller screens keep the bar, because the margin has no room for the names.
+@media (min-width: 70rem) {
+  header,
+  .side {
+    transition:
+      opacity 0.5s ease,
+      visibility 0.5s;
+  }
+
+  .side {
+    position: fixed;
+    z-index: 1;
+    top: 50%;
+    right: 0;
+    display: grid;
+    justify-items: end;
+    font-size: 0.9375rem;
+    translate: 0 -50%;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.25rem;
+      padding-right: 0.875rem;
+      text-decoration: none;
+
+      &::after {
+        content: '';
+        width: 1.125rem;
+        height: 4px;
+        background: var(--quiet);
+        border-radius: 2px;
+        transition:
+          width 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      &:hover::after,
+      &[aria-current]::after {
+        width: 1.75rem;
+        background: var(--accent);
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+
+    // The current name always shows. The others show on hover or keyboard focus.
+    span {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    [aria-current] span,
+    &:hover span,
+    &:has(:focus-visible) span {
+      opacity: 1;
+    }
+
+    [aria-current] {
+      font-weight: 600;
+    }
+  }
+
+  :host(.scrolled) header,
+  :host(:not(.scrolled)) .side {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
