@@ -95,6 +95,37 @@ describe('Home page', () => {
     vi.restoreAllMocks();
   });
 
+  it('highlights the section being read, and Contact at the end of the page', async () => {
+    const header = TestBed.createComponent(Header);
+    page.append(TestBed.createComponent(Footer).nativeElement);
+    document.body.append(page); // Angular detaches it when another component is created
+    await header.whenStable();
+    // A window 800px tall, and sections 1000px tall except Contact, which is too short to reach the top
+    const ids = ['home', 'experience', 'skills', 'projects', 'education', 'contact'];
+    let scrolled = 0;
+    vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => scrolled);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(800);
+    vi.spyOn(document.body, 'scrollHeight', 'get').mockReturnValue(5400);
+    ids.forEach((id, i) =>
+      vi
+        .spyOn(document.getElementById(id)!, 'getBoundingClientRect')
+        .mockImplementation(() => new DOMRect(0, i * 1000 - scrolled, 1000, 1000)),
+    );
+    const highlightedAt = async (position: number) => {
+      scrolled = position;
+      window.dispatchEvent(new Event('scroll'));
+      await header.whenStable();
+      return header.nativeElement.querySelector('.side [aria-current]')?.textContent.trim();
+    };
+    expect(await highlightedAt(0)).toBe('Home');
+    expect(await highlightedAt(1700)).toBe('Experience'); // Skills is only coming into view
+    expect(await highlightedAt(1900)).toBe('Skills');
+    expect(await highlightedAt(4300)).toBe('Education');
+    expect(await highlightedAt(4600)).toBe('Contact');
+    vi.restoreAllMocks();
+    page.remove();
+  });
+
   it('has a section for every menu link', async () => {
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
