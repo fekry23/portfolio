@@ -14,6 +14,7 @@ export class Header {
     { id: 'experience', name: 'Experience' },
     { id: 'skills', name: 'Skills' },
     { id: 'projects', name: 'Projects' },
+    { id: 'education', name: 'Education' },
     { id: 'contact', name: 'Contact' },
   ];
   /** The top menu only shows on the home screen, or on phones where space is tight. */

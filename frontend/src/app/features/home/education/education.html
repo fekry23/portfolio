@@ -1,0 +1,14 @@
+<section id="education" class="section">
+  @for (group of groups; track group.name) {
+    <h2>{{ group.name }}</h2>
+    <ul>
+      @for (item of group.items; track item.title) {
+        <li>
+          <h3 class="medium">{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+          <p class="quiet">{{ item.from }}<br />{{ item.dates }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>

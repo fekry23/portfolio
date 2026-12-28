@@ -56,6 +56,13 @@ header a {
   color: var(--accent);
 }
 
+// Phones have no room for every name.
+@media (max-width: 40rem) {
+  header [href='#education'] {
+    display: none;
+  }
+}
+
 .side {
   display: none;
 }
