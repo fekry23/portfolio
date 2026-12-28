@@ -1,14 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component } from '@angular/core';
-import { certifications, education } from '../../../data/education';
+import { certifications, education, school } from '../../../data/education';
 
 @Component({
   selector: 'app-education',
+  imports: [NgTemplateOutlet],
   templateUrl: './education.html',
   styleUrl: './education.scss',
 })
 export class Education {
-  protected readonly groups = [
-    { name: 'Education', items: education },
-    { name: 'Certifications', items: certifications },
-  ].filter((group) => group.items.length);
+  protected readonly school = school;
+  protected readonly education = education;
+  protected readonly certifications = certifications;
 }

@@ -25,7 +25,13 @@
           }
         </p>
 
-        <dialog #viewer [attr.aria-label]="project.name + ' diagrams'">
+        <!-- Keyboard users close it with Escape or the Close button. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <dialog
+          #viewer
+          [attr.aria-label]="project.name + ' diagrams'"
+          (click)="closeFromOutside($event, viewer)"
+        >
           <div class="bar">
             <p class="medium">{{ project.name }}</p>
             <button type="button" (click)="viewer.close()">Close</button>

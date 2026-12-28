@@ -30,14 +30,14 @@ describe('Home page', () => {
     for (const tool of tools) expect(tool.querySelector('path')!.getAttribute('d')).toBeTruthy();
   });
 
-  it('opens the two latest jobs, then all or none with the button', async () => {
+  it('opens the latest job, then all or none with the button', async () => {
     const button = page.querySelector<HTMLButtonElement>('#experience button')!;
     const open = () => [...page.querySelectorAll('details')].map((d) => d.open);
     const press = async () => {
       button.click();
       await TestBed.inject(ApplicationRef).whenStable();
     };
-    expect(open()).toEqual(experience.map((_, i) => i < 2));
+    expect(open()).toEqual(experience.map((_, i) => i === 0));
     await press();
     expect(open()).toEqual(experience.map(() => true));
     expect(button.textContent).toContain('Collapse all');
@@ -50,6 +50,16 @@ describe('Home page', () => {
     const images = [...page.querySelectorAll('figure img')];
     expect(images.length).toBe(projects.flatMap((p) => p.diagrams).length);
     for (const image of images) expect(image.getAttribute('alt')).toBeTruthy();
+  });
+
+  it('closes a diagram when clicking outside it, but not inside', () => {
+    const viewer = page.querySelector('dialog')!;
+    viewer.close = vi.fn();
+    vi.spyOn(viewer, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 200));
+    viewer.dispatchEvent(new MouseEvent('click', { clientX: 150, clientY: 150 }));
+    expect(viewer.close).not.toHaveBeenCalled();
+    viewer.dispatchEvent(new MouseEvent('click', { clientX: 50, clientY: 150 }));
+    expect(viewer.close).toHaveBeenCalledOnce();
   });
 
   it('switches the theme and remembers it', () => {

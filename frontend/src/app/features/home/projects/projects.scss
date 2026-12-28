@@ -71,12 +71,12 @@ button {
 dialog {
   width: min(100vw, 84rem);
   max-width: none;
-  height: 100dvh;
-  max-height: none;
+  max-height: calc(100dvh - 4rem); // always leaves some outside to click
   margin: auto;
   padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem;
   background: var(--bg);
   border: 0;
+  outline: none;
   color: var(--text);
   overscroll-behavior: contain;
 

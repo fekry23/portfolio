@@ -1,14 +1,32 @@
 <section id="education" class="section">
-  @for (group of groups; track group.name) {
-    <h2>{{ group.name }}</h2>
-    <ul>
-      @for (item of group.items; track item.title) {
-        <li>
-          <h3 class="medium">{{ item.title }}</h3>
-          <p>{{ item.detail }}</p>
-          <p class="quiet">{{ item.from }}<br />{{ item.dates }}</p>
-        </li>
-      }
-    </ul>
+  <h2>Education</h2>
+  <div>
+    <div class="stop school">
+      <h3 class="large">{{ school.name }}</h3>
+      <p>{{ school.place }}</p>
+    </div>
+    <ng-container [ngTemplateOutlet]="stops" [ngTemplateOutletContext]="{ items: education }" />
+  </div>
+
+  @if (certifications.length) {
+    <h2>Certifications</h2>
+    <div>
+      <ng-container
+        [ngTemplateOutlet]="stops"
+        [ngTemplateOutletContext]="{ items: certifications }"
+      />
+    </div>
   }
 </section>
+
+<ng-template #stops let-items="items">
+  @for (item of items; track item.title) {
+    <div class="stop">
+      <div>
+        <h4 class="medium">{{ item.title }}</h4>
+        <p class="quiet">{{ item.detail }}</p>
+      </div>
+      <p class="quiet">{{ item.dates }}</p>
+    </div>
+  }
+</ng-template>

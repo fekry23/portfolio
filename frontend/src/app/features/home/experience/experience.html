@@ -6,7 +6,7 @@
       {{ allOpen() ? 'Collapse all' : 'Expand all' }}
     </button>
     @for (job of jobs; track job.company) {
-      <details #row [open]="$index < 2" (toggle)="allOpen.set(everyRowOpen())">
+      <details #row [open]="$first" (toggle)="allOpen.set(everyRowOpen())">
         <summary>
           <h3 class="large">{{ job.company }}</h3>
           <p>
