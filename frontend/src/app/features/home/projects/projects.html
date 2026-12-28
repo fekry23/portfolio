@@ -1,0 +1,57 @@
+<section id="projects" class="section">
+  <h2>Projects</h2>
+  <div class="gallery">
+    @for (project of projects; track project.name) {
+      <article>
+        <button type="button" class="preview" (click)="viewer.showModal()">
+          <img
+            [src]="'diagrams/' + project.preview"
+            [alt]="'Open the diagrams for ' + project.name"
+            loading="lazy"
+          />
+        </button>
+        <div class="heading">
+          <h3 class="medium">{{ project.name }}</h3>
+          <p class="quiet">{{ project.status }}</p>
+        </div>
+        <p>{{ project.summary }}</p>
+        <p class="quiet">{{ project.tools.join(', ') }}</p>
+        <p class="actions">
+          <button type="button" (click)="viewer.showModal()">View architecture</button>
+          @if (project.repoUrl) {
+            <a [href]="project.repoUrl">View code</a>
+          } @else {
+            <span class="quiet">Code coming soon</span>
+          }
+        </p>
+
+        <!-- Keyboard users close it with Escape or the Close button. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <dialog
+          #viewer
+          [attr.aria-label]="project.name + ' diagrams'"
+          (click)="closeFromOutside($event, viewer)"
+        >
+          <div class="bar">
+            <p class="medium">{{ project.name }}</p>
+            <button type="button" (click)="viewer.close()">Close</button>
+          </div>
+          @for (diagram of project.diagrams; track diagram.file) {
+            <figure>
+              <figcaption>{{ diagram.caption }}</figcaption>
+              <div class="sheet">
+                <img
+                  [src]="'diagrams/' + diagram.file"
+                  [alt]="diagram.alt"
+                  [width]="diagram.width"
+                  [height]="diagram.height"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+          }
+        </dialog>
+      </article>
+    }
+  </div>
+</section>

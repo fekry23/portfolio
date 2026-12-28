@@ -1,0 +1,241 @@
+section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--header);
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header));
+  padding: 2rem var(--gutter) 32vh;
+  background: url('/wave.svg') center bottom / cover no-repeat;
+}
+
+div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(2rem, 4vw, 3.5rem);
+  width: 100%;
+
+  > :not(.portrait) {
+    grid-column: 2;
+  }
+}
+
+// Fades the wave behind the words, so they stay easy to read. Phones don't need it.
+@media (min-width: 40.01rem) {
+  div {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 clamp(13rem, 24vw, 20.5rem);
+      background: var(--bg);
+      filter: blur(2.5rem);
+      opacity: 0.85;
+    }
+  }
+}
+
+// Beside the text, over all five of its rows
+.portrait {
+  position: relative;
+  isolation: isolate;
+  grid-area: 1 / 1 / span 5;
+  align-self: center;
+  width: clamp(13rem, 24vw, 20.5rem);
+  padding: 9%;
+  background: linear-gradient(#5b2fd6, #a02bd9) left / 50% 100% no-repeat;
+
+  // The thin frame, then the dots
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+  }
+
+  &::before {
+    inset: 16% 3% 3% 16%;
+    border: 1px solid var(--text);
+  }
+
+  &::after {
+    right: 0;
+    bottom: 12%;
+    width: 30%;
+    height: 38%;
+    background: radial-gradient(circle, var(--accent) 1px, transparent 1.5px) 0 0 / 0.625rem
+      0.625rem;
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.links {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem -0.625rem;
+}
+
+a {
+  padding: 0.625rem;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+svg {
+  display: block;
+  width: 1.625rem;
+  fill: currentColor;
+}
+
+.medium {
+  margin-top: 1rem;
+}
+
+.about {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--quiet) 45%, var(--bg));
+  border-radius: 2rem;
+  font-size: 1rem;
+
+  svg {
+    width: 1.25rem;
+    fill: var(--accent);
+  }
+}
+
+.down {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  padding: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--quiet);
+  border-radius: 50%;
+  translate: -50%;
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+}
+
+// Phones: everything on the first screen fits above the browser's own bars.
+@media (max-width: 40rem) {
+  section {
+    padding-block: 1rem 17svh;
+  }
+
+  div {
+    column-gap: 1.25rem;
+
+    > :not(.links, .portrait) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .links {
+    align-items: end;
+  }
+
+  // Beside the icons. It takes the height the text leaves free, so the arrow stays on screen.
+  .portrait {
+    grid-row: 1;
+    width: clamp(4rem, 83svh - 27.5rem, 10rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .about {
+    font-size: 1rem;
+  }
+
+  ul {
+    margin-top: 1.25rem;
+  }
+
+  li {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+
+    svg {
+      width: 1.125rem;
+    }
+  }
+}
+
+// On load the text and the arrow fade in.
+@media (prefers-reduced-motion: no-preference) {
+  div,
+  .down {
+    animation: appear 0.8s ease-out both;
+  }
+
+  .down {
+    animation-delay: 1s;
+
+    svg {
+      animation: nudge 1.2s ease-in-out 2s 3;
+    }
+  }
+}
+
+// The text and photo shrink away while the first screen leaves. The timeline is in styles.scss.
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    div {
+      animation:
+        appear 0.8s ease-out both,
+        leave linear forwards;
+      animation-timeline: auto, --home;
+      animation-range:
+        normal,
+        exit 0% exit 80%;
+    }
+  }
+}
+
+@keyframes leave {
+  to {
+    scale: 0.75;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    translate: 0 0.25rem;
+  }
+}

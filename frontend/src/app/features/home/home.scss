@@ -1,0 +1,16 @@
+// One ribbon behind all the sections. It enters from the left, where the opening wave leaves,
+// and stretches with the page, so it never has a seam.
+.flow {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('/ribbon.svg') 0 0 / 100% 100% no-repeat;
+    opacity: 0.35;
+    mask: linear-gradient(transparent, #000 10rem); // no hard edge at the top
+  }
+}

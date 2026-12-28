@@ -1,0 +1,40 @@
+<header>
+  <button type="button" aria-label="Switch between dark and light" (click)="switchTheme()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" />
+      <path
+        d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.100 2.100m11.400 11.400 2.100 2.100m0-15.600-2.100 2.100M6.300 17.700l-2.100 2.100"
+      />
+    </svg>
+  </button>
+  <button class="burger" type="button" aria-label="Menu" popovertarget="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="bars" d="M3 6h18M3 12h18M3 18h18" />
+      <path class="cross" d="M5 5l14 14M19 5 5 19" />
+    </svg>
+  </button>
+  <!-- A popover on phones: tapping outside or pressing Escape closes it. Wider screens always show it. -->
+  <nav #panel id="menu" popover aria-label="Main">
+    @for (section of menu; track section.id) {
+      <a
+        [href]="'#' + section.id"
+        [attr.aria-current]="section.id === current() || null"
+        (click)="panel.hidePopover()"
+      >
+        {{ section.name }}
+      </a>
+    }
+  </nav>
+</header>
+
+<nav class="side" aria-label="Sections">
+  @for (section of sections; track section.id) {
+    <a [href]="'#' + section.id" [attr.aria-current]="section.id === current() || null">
+      <span>{{ section.name }}</span>
+    </a>
+  }
+</nav>
+
+<a class="top" href="#home" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
+</a>

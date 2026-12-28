@@ -1,0 +1,49 @@
+// A line down the left that links the stops, with a dot beside each name.
+// Set --dot on the stop: how far down the middle of its name is.
+@mixin stop {
+  position: relative;
+  padding-left: clamp(1.625rem, 4vw, 3rem);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    background: color-mix(in srgb, var(--quiet) 45%, var(--bg));
+  }
+
+  &:first-of-type::before {
+    top: var(--dot);
+  }
+
+  &:last-of-type::before {
+    bottom: auto;
+    height: var(--dot);
+  }
+
+  &::after {
+    top: calc(var(--dot) - 6px);
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--bg);
+    border: 2px solid var(--quiet);
+    border-radius: 50%;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+}
+
+@mixin filled-dot {
+  &::after {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}

@@ -1,0 +1,33 @@
+<section id="experience" class="section">
+  <h2>Experience</h2>
+  <!-- One wrapper, so the line between jobs stays joined as they scroll in -->
+  <div class="jobs">
+    <button type="button" (click)="toggleAll()">
+      {{ allOpen() ? 'Collapse all' : 'Expand all' }}
+    </button>
+    @for (job of jobs; track job.company) {
+      <details #row [open]="$first" (toggle)="allOpen.set(everyRowOpen())">
+        <summary>
+          <h3 class="large">{{ job.company }}</h3>
+          <p>
+            <span class="title">{{ job.title }}</span>
+            <span class="dates">{{ job.dates }}</span>
+          </p>
+        </summary>
+        <div class="body">
+          <p class="quiet">{{ job.summary }}</p>
+          @if (job.results.length) {
+            <ul>
+              @for (result of job.results; track result.title) {
+                <li>
+                  <h4 class="medium">{{ result.title }}</h4>
+                  <p class="quiet">{{ result.detail }}</p>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </details>
+    }
+  </div>
+</section>

@@ -1,0 +1,90 @@
+@use '../train-line';
+
+// In tall windows, this leaves enough page below to scroll the section to the top.
+#education {
+  min-height: calc(100svh - 19rem);
+}
+
+.boxes,
+.certs {
+  display: grid;
+  gap: 1.5rem;
+}
+
+// As many cards in a row as fit, so new certificates need no layout change.
+.certs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+
+.box {
+  padding: clamp(0.5rem, 2vw, 1.25rem) clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--quiet) 45%, var(--bg));
+  border-radius: 1rem;
+}
+
+.stop {
+  --dot: calc(1rem + var(--medium) * 0.65); // middle of the first line of the name
+
+  @include train-line.stop;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 1rem;
+}
+
+.school {
+  @include train-line.filled-dot;
+
+  h3 {
+    color: var(--accent);
+    font-weight: 700;
+  }
+}
+
+// Logo and label on top, name below.
+.cert {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: start;
+  gap: 0.75rem clamp(1rem, 2vw, 1.5rem);
+  padding-block: 1.25rem;
+
+  > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+.planned {
+  border: 1px dashed var(--quiet);
+}
+
+svg {
+  width: 2.75rem;
+  fill: var(--accent);
+
+  .planned & {
+    fill: var(--quiet);
+  }
+}
+
+.status {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid;
+  border-radius: 2rem;
+  color: var(--accent);
+  font-size: 1rem;
+
+  .planned & {
+    color: var(--quiet);
+  }
+}
+
+.quiet {
+  color: var(--quiet);
+}
