@@ -1,3 +1,4 @@
+# State can contain secrets, so keep it private and recoverable
 resource "aws_s3_bucket" "terraform_state" {
   bucket = "fekry-portfolio-tfstate"
 
@@ -23,6 +24,7 @@ resource "aws_s3_bucket_public_access_block" "terraform_state" {
   restrict_public_buckets = true
 }
 
+# Every Terraform run leaves old lock file versions behind, so clean them up
 resource "aws_s3_bucket_lifecycle_configuration" "terraform_state" {
   bucket     = aws_s3_bucket.terraform_state.id
   depends_on = [aws_s3_bucket_versioning.terraform_state]
