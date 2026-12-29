@@ -1,0 +1,20 @@
+name: AWS sign-in test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::988436493136:role/portfolio-github-deploy
+          aws-region: ap-south-1
+
+      - run: aws sts get-caller-identity
