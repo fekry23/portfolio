@@ -1,0 +1,66 @@
+// The "2 more" button, and the items it shows and hides.
+@mixin button {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.625rem 0.3rem 0.875rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 99rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 25%, var(--bg));
+    border-color: var(--accent);
+  }
+
+  svg {
+    width: 1rem;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 0.25s ease;
+    }
+  }
+
+  &[aria-expanded='true'] svg {
+    rotate: 180deg;
+  }
+}
+
+@mixin folded {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+}
+
+// Items with the hidden attribute fold away. Space them with margin-top, because a grid gap can't
+// fold, and include this after that margin, so the folded one wins.
+@mixin folding {
+  @media (prefers-reduced-motion: no-preference) {
+    overflow: clip;
+    transition:
+      height 0.3s ease,
+      margin-top 0.3s ease,
+      opacity 0.3s ease,
+      display 0.3s allow-discrete;
+
+    &[hidden] {
+      @include folded;
+    }
+
+    @starting-style {
+      @include folded;
+    }
+  }
+}

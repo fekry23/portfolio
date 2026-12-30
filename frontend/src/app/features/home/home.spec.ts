@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
 import { experience } from '../../data/experience';
 import { projects } from '../../data/projects';
+import { skillGroups } from '../../data/skills';
 import { Header } from '../../layout/header/header';
 
 describe('Home page', () => {
@@ -23,10 +24,21 @@ describe('Home page', () => {
     expect(headings('#projects')).toEqual(projects.map((p) => p.name));
   });
 
-  it('shows the main tools with their logos on the first screen', () => {
-    const tools = [...page.querySelectorAll('#home li')];
-    expect(tools.length).toBe(6);
+  it('shows five main tools with their logos, and the rest with the more button', async () => {
+    const tools = [...page.querySelectorAll('#home li:not(.more)')];
+    const shown = () => tools.filter((tool) => !tool.closest('[hidden]')).length;
     for (const tool of tools) expect(tool.querySelector('path')!.getAttribute('d')).toBeTruthy();
+    expect(shown()).toBe(5);
+
+    const button = page.querySelector<HTMLButtonElement>('#home button')!;
+    expect(button.textContent).toContain('+5');
+    button.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(shown()).toBe(10);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    button.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(shown()).toBe(5);
   });
 
   it('opens the latest job, then all or none with the button', async () => {
@@ -43,6 +55,38 @@ describe('Home page', () => {
     await press();
     expect(open()).toEqual(experience.map(() => false));
     expect(button.textContent).toContain('Expand all');
+  });
+
+  it('shows two results per job on phones, and the rest with the more button', async () => {
+    const index = experience.findIndex((job) => job.results.length > 2);
+    const job = page.querySelectorAll('#experience details')[index];
+    const hidden = () => job.querySelectorAll('li[hidden]').length;
+    expect(hidden()).toBe(experience[index].results.length - 2);
+    job.querySelector<HTMLButtonElement>('.more')!.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(hidden()).toBe(0);
+    expect(page.querySelectorAll('#experience .more').length).toBe(
+      experience.filter((other) => other.results.length > 2).length,
+    );
+  });
+
+  it('shows three skills per group, and the rest with the more button', async () => {
+    const groups = [...page.querySelectorAll('#skills .groups > div')];
+    const shown = (group: Element) => group.querySelectorAll('li:not([hidden])').length;
+    groups.forEach((group, i) => {
+      expect(shown(group)).toBe(3);
+      expect(!!group.querySelector('button')).toBe(skillGroups[i].skills.length > 3);
+    });
+
+    const index = groups.findIndex((group) => group.querySelector('button'));
+    const button = groups[index].querySelector('button')!;
+    button.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(shown(groups[index])).toBe(skillGroups[index].skills.length);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    button.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(shown(groups[index])).toBe(3);
   });
 
   it('shows every diagram with a description', () => {

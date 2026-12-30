@@ -2,16 +2,23 @@
   <h2>Skills</h2>
   <div class="groups">
     @for (group of groups; track group.name) {
+      @let open = opened().includes(group.name);
       <div>
         <h3 class="medium">{{ group.name }}</h3>
         <ul>
           @for (skill of group.skills; track skill.name) {
-            <li>
+            <li [hidden]="$index >= limit && !open">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
               {{ skill.name }}
             </li>
           }
         </ul>
+        @if (group.skills.length > limit) {
+          <button type="button" [attr.aria-expanded]="open" (click)="toggle(group.name)">
+            {{ open ? 'Show less' : group.skills.length - limit + ' more' }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        }
       </div>
     }
   </div>

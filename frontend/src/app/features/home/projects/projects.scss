@@ -9,7 +9,7 @@
   margin-bottom: -4rem; // cancels the space under the last row of cards
 }
 
-// Preview, name, summary, tools and links each share a row, so cards side by side line up.
+// Preview, name, summary, tools and code link each share a row, so cards side by side line up.
 article {
   display: grid;
   grid-row: span 5;
@@ -20,6 +20,7 @@ article {
 article > p {
   max-width: 34rem;
   margin-top: 0.75rem;
+  text-wrap: pretty;
 }
 
 .quiet {
@@ -43,6 +44,7 @@ button {
 
 // The same light panel in dark mode, because the diagrams are drawn in dark ink.
 .preview {
+  position: relative;
   display: grid;
   grid-template-rows: minmax(0, 1fr); // the picture fits the panel, never stretches it
   width: 100%;
@@ -63,6 +65,23 @@ button {
   &:hover img {
     scale: 1.03;
   }
+
+  // Shows that the picture opens. Fixed colors, because the panel is always light.
+  svg {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid #c4c4cc;
+    border-radius: 50%;
+    fill: none;
+    stroke: #16161a;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
 }
 
 .heading {
@@ -77,18 +96,14 @@ button {
   }
 }
 
-.actions {
-  display: flex;
-  gap: 1.5rem;
-}
-
-article > .actions {
+article > .code {
   margin-top: 0.25rem;
 }
 
 // Tall enough to tap with a thumb
-.actions > *,
+.code a,
 .bar button {
+  display: inline-block;
   padding-block: 0.5rem;
 }
 

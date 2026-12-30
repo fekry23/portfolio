@@ -1,3 +1,5 @@
+@use '../more';
+
 .groups {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -5,8 +7,6 @@
 }
 
 ul {
-  display: grid;
-  gap: 0.75rem;
   margin-top: 1.25rem;
 }
 
@@ -14,12 +14,59 @@ li {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+
+  // Not a grid gap, because that can't fold away with the skill
+  &:not(:first-child) {
+    margin-top: 0.75rem;
+  }
+}
+
+li[hidden] {
+  display: none;
 }
 
 svg {
   flex: none;
   width: 1.375rem;
   fill: var(--accent);
+}
+
+button {
+  @include more.button;
+
+  margin-top: 1rem;
+}
+
+// The extra skills, after the first three
+li:nth-child(n + 4) {
+  @include more.folding;
+}
+
+// Phones: one card per group, swiped sideways. The next card peeks in, to show there are more.
+@media (max-width: 40rem) {
+  .groups {
+    grid-auto-columns: min(72%, 17rem);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter)); // cards slide to the edge of the screen
+    padding-inline: var(--gutter);
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--accent) transparent;
+    scrollbar-width: thin;
+
+    > div {
+      padding: 1.125rem 1.25rem 1.25rem;
+      background: color-mix(in srgb, var(--text) 4%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--quiet) 30%, var(--bg));
+      border-radius: 1rem;
+      scroll-snap-align: start;
+    }
+  }
 }
 
 @media (min-width: 48rem) {

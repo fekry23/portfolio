@@ -2,6 +2,23 @@
   display: contents;
 }
 
+// The phone menu: everything under the bar.
+@mixin panel {
+  position: fixed;
+  inset: var(--header) 0 0;
+  display: grid;
+  align-content: safe center;
+  gap: 0.5rem;
+  width: auto;
+  height: auto;
+  padding: 1rem var(--gutter) 3rem;
+  overflow-y: auto;
+  background: var(--bg);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
 header {
   position: sticky;
   z-index: 1;
@@ -22,6 +39,12 @@ button {
   border: 0;
   color: inherit;
   cursor: pointer;
+
+  // Inside the button, so the edge of the screen doesn't cut it off
+  &:focus-visible {
+    outline-offset: -2px;
+    border-radius: 0.5rem;
+  }
 
   // Touch screens would keep the hover color after a tap
   @media (hover: hover) {
@@ -52,18 +75,41 @@ header nav {
   font-size: clamp(0.9375rem, 2vw, 1.0625rem);
 }
 
+// Three bars. When the menu opens, the outer two cross and the middle one fades out.
 .burger {
   display: none;
   margin-inline: 0 -0.625rem;
+
+  path {
+    transform-origin: 12px 6px;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        translate 0.3s ease,
+        rotate 0.3s ease,
+        opacity 0.2s ease;
+    }
+  }
+
+  path:last-child {
+    transform-origin: 12px 18px;
+  }
 }
 
-.cross,
-header:has(nav:popover-open) .bars {
-  display: none;
-}
+header:has(nav:popover-open) .burger path {
+  &:first-child {
+    translate: 0 6px;
+    rotate: 45deg;
+  }
 
-header:has(nav:popover-open) .cross {
-  display: inline;
+  &:nth-child(2) {
+    opacity: 0;
+  }
+
+  &:last-child {
+    translate: 0 -6px;
+    rotate: -45deg;
+  }
 }
 
 header a {
@@ -109,14 +155,18 @@ header a {
   opacity: 0;
 }
 
-// Phones: the menu opens under the bar with the burger button.
+// Phones: the burger button opens the menu.
 @media (max-width: 40rem) {
   .burger {
     display: block;
   }
 
+  // Closed, it keeps the panel's look, so it can roll up before it goes.
   header nav:not(:popover-open) {
+    @include panel;
+
     display: none;
+    clip-path: inset(0 0 100%);
   }
 
   .top {
@@ -128,18 +178,45 @@ header a {
 
 // Not limited to phones, so it stays tidy if the phone is turned while open.
 header nav:popover-open {
-  position: fixed;
-  inset: var(--header) 0 auto;
-  display: grid;
-  gap: 0;
-  width: auto;
-  padding: 0.75rem var(--gutter) 1.25rem;
-  background: var(--bg);
-  font-size: 1.375rem;
+  @include panel;
 
-  &::backdrop {
-    inset: var(--header) 0 0;
-    background: rgb(0 0 0 / 50%);
+  clip-path: inset(0);
+}
+
+header:has(nav:popover-open) .burger {
+  display: block;
+}
+
+// The menu rolls down and its links rise in one after another. Closing rolls it back up.
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  header nav {
+    transition:
+      clip-path 0.35s ease,
+      display 0.35s allow-discrete,
+      overlay 0.35s allow-discrete;
+  }
+
+  header nav:popover-open {
+    @starting-style {
+      clip-path: inset(0 0 100%);
+    }
+
+    a {
+      animation: rise 0.35s ease-out backwards;
+
+      @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{0.05s + $i * 0.05s};
+        }
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
   }
 }
 

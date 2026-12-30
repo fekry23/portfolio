@@ -43,6 +43,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+// The page stays still behind the open phone menu.
+html:has(#menu:popover-open) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -94,6 +99,13 @@ a {
 .section > h2 {
   margin-bottom: 1.5rem;
   color: var(--accent);
+}
+
+// One sentence under a section name
+.lead {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+  text-wrap: balance;
 }
 
 .huge,

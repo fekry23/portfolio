@@ -1,7 +1,11 @@
 export interface Job {
   title: string;
   company: string;
+  /** What the company is, for people who don't know the name. */
+  about: string;
   dates: string;
+  /** Shows a 'Present' label. */
+  current?: boolean;
   summary: string;
   results: { title: string; detail: string }[];
 }
@@ -11,7 +15,9 @@ export const experience: Job[] = [
   {
     title: 'Software Developer (DevOps)',
     company: 'IDEMIA Public Security',
+    about: 'Multinational security technology company',
     dates: 'Jul 2025 to now',
+    current: true,
     summary: 'I build the Kubernetes platforms, Helm charts and pipelines our product teams use.',
     results: [
       {
@@ -39,6 +45,7 @@ export const experience: Job[] = [
   {
     title: 'Analyst Programmer',
     company: 'Public Bank',
+    about: 'One of Malaysia’s largest banks',
     dates: 'Mar 2024 to Jul 2025',
     summary: 'I worked on .NET banking applications and how they were deployed.',
     results: [
@@ -55,6 +62,7 @@ export const experience: Job[] = [
   {
     title: 'Front-end Developer Intern',
     company: 'Maxis',
+    about: 'Malaysian mobile and internet provider',
     dates: 'Jul 2023 to Feb 2024',
     summary:
       'I built Angular features for a national STEM competition platform with more than 1,000 students.',
@@ -73,6 +81,7 @@ export const experience: Job[] = [
   {
     title: 'Information Technology Intern',
     company: 'Telekom Malaysia',
+    about: 'Malaysia’s national telecom company',
     dates: 'Mar 2021 to May 2021',
     summary:
       'I helped build an internal Power Apps tool for managing team tasks, and created Power BI reports.',
