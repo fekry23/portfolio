@@ -10,8 +10,18 @@ on:
 
 permissions: {}
 
+# One deploy at a time, so an older build can't overwrite a newer one
+concurrency:
+  group: deploy-site
+
+env:
+  BUCKET_NAME: fekry-portfolio-site
+  DISTRIBUTION_ID: ENHZ6MUJ872FA
+
 jobs:
-  deploy:
+  # 1. Build the frontend, run tests, and upload the built site as an artifact
+  build:
+    name: Build and test
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -20,12 +30,53 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: frontend/.nvmrc
 
-      - run: npm ci
-      - run: npm test -- --watch=false
-      - run: npm run build
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test -- --watch=false
+
+      - name: Build site
+        run: npm run build
+
+      - name: Save built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: frontend/dist/portfolio/browser
+          if-no-files-found: error
+
+  # 2. Deploy the built site to S3 and invalidate the CloudFront cache
+  deploy:
+    name: Deploy to AWS
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Download built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::988436493136:role/portfolio-github-deploy
+          aws-region: ap-south-1
+
+      - name: Upload to S3
+        run: aws s3 sync site "s3://$BUCKET_NAME" --delete
+
+      - name: Clear CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
