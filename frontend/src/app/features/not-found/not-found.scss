@@ -1,0 +1,12 @@
+// Exactly one screen tall, so there is nothing to scroll and the side menu never appears
+main {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: calc(100svh - var(--header));
+  padding: 2rem var(--gutter);
+}
+
+.code {
+  color: var(--accent);
+}
