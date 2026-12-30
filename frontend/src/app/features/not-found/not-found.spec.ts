@@ -9,7 +9,7 @@ describe('Not found page', () => {
     it(`shows for ${address} and links to the home page`, async () => {
       TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
       const page = (await RouterTestingHarness.create(address)).routeNativeElement!;
-      expect(page.querySelector('h1')!.textContent).toBe('Page not found');
+      expect(page.querySelector('h1')!.textContent).toBe('Broken on purpose');
       expect(page.querySelector('a')!.getAttribute('href')).toBe('/');
     });
   }
