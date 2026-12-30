@@ -14,8 +14,11 @@
     <p class="medium">DevOps Engineer in Kuala Lumpur</p>
     <p class="about">
       I build Kubernetes platforms that run where the internet doesn’t, and the pipelines behind
-      them. I started out as a full-stack developer, so I care about making deployments simple and
-      secure for the teams I work with.
+      them.
+      <span>
+        I started out as a full-stack developer, so I care about making deployments simple and
+        secure for the teams I work with.
+      </span>
     </p>
     <ul aria-label="Main tools">
       @for (skill of skills; track skill.name) {
@@ -24,6 +27,24 @@
           {{ skill.name }}
         </li>
       }
+      <li class="more">
+        <button
+          type="button"
+          aria-label="More tools"
+          [attr.aria-expanded]="open()"
+          (click)="open.set(!open())"
+        >
+          {{ open() ? '−' : '+' + moreSkills.length }}
+        </button>
+        <ul aria-label="More tools" [hidden]="!open()">
+          @for (skill of moreSkills; track skill.name) {
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
+              {{ skill.name }}
+            </li>
+          }
+        </ul>
+      </li>
     </ul>
   </div>
   <a class="down" href="#experience" aria-label="Go to experience">

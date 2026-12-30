@@ -1,3 +1,5 @@
+@use '../more';
+
 section {
   position: relative;
   isolation: isolate;
@@ -45,7 +47,7 @@ div {
   align-self: center;
   width: clamp(13rem, 24vw, 20.5rem);
   padding: 9%;
-  background: linear-gradient(#5b2fd6, #a02bd9) left / 50% 100% no-repeat;
+  background: linear-gradient(#5b2fd6, #a02bd9) left bottom / 50% 100% no-repeat;
 
   // The thin frame, then the dots
   &::before,
@@ -106,6 +108,7 @@ svg {
 }
 
 ul {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -116,7 +119,7 @@ li {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.55rem;
   background: var(--bg);
   border: 1px solid color-mix(in srgb, var(--quiet) 45%, var(--bg));
   border-radius: 2rem;
@@ -125,6 +128,41 @@ li {
   svg {
     width: 1.25rem;
     fill: var(--accent);
+  }
+}
+
+// Only the button shows, not a tool's outline around it. The other tools open below the row without
+// taking up space, so nothing else on the page moves.
+.more {
+  display: contents;
+
+  ul {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    margin-top: 0.4rem;
+    transition:
+      opacity 0.2s,
+      display 0.2s allow-discrete;
+
+    &[hidden] {
+      display: none;
+      opacity: 0;
+    }
+  }
+}
+
+button {
+  @include more.button;
+
+  justify-content: center;
+  width: 2.375rem; // the same for both labels
+  padding-inline: 0;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline-width: 1.5px;
+    outline-offset: 0;
   }
 }
 
@@ -144,6 +182,13 @@ li {
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 2;
+  }
+}
+
+// Too narrow for five tools and the button, so rows of three
+@media (max-width: 60rem), (70.01rem <= width <= 79.5rem) {
+  ul {
+    max-width: 23rem;
   }
 }
 
@@ -168,16 +213,28 @@ li {
   // Beside the icons. It takes the height the text leaves free, so the arrow stays on screen.
   .portrait {
     grid-row: 1;
-    width: clamp(4rem, 83svh - 27.5rem, 10rem);
+    width: clamp(4rem, 83svh - 24.5rem, 10rem);
     margin-bottom: 0.75rem;
   }
 
   .about {
     font-size: 1rem;
+
+    // Phones get only the first sentence
+    span {
+      display: none;
+    }
   }
 
   ul {
     margin-top: 1.25rem;
+  }
+
+  // Short phones: the open tools need the arrow's place
+  @media (max-height: 46rem) {
+    section:has([aria-expanded='true']) .down {
+      visibility: hidden;
+    }
   }
 
   li {
@@ -207,6 +264,65 @@ li {
   }
 }
 
+// On load the shapes around the photo slide into place once. Pointing at it moves them apart.
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: rise 0.6s ease-out backwards;
+    transition: background-size 0.35s ease;
+
+    &::before {
+      animation: slide-out 0.5s ease-out 0.35s backwards;
+      transition: translate 0.35s ease;
+    }
+
+    &::after {
+      animation: appear 0.4s ease-out 0.75s backwards;
+      transition: translate 0.35s ease;
+    }
+  }
+
+  @media (hover: hover) {
+    .portrait:hover {
+      background-size: 62% 100%;
+
+      &::before {
+        translate: 2.5% 2.5%;
+      }
+
+      &::after {
+        translate: 10% -8%;
+      }
+    }
+  }
+}
+
+// The main tools appear one after another, and light up when pointed at.
+@media (prefers-reduced-motion: no-preference) {
+  li {
+    animation: pop 0.35s ease-out backwards;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.4s + $i * 0.08s};
+      }
+
+      .more &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.04s};
+      }
+    }
+  }
+}
+
+@media (hover: hover) {
+  li:hover {
+    background: color-mix(in srgb, var(--accent) 15%, var(--bg));
+    border-color: var(--accent);
+  }
+}
+
 // The text and photo shrink away while the first screen leaves. The timeline is in styles.scss.
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -219,6 +335,26 @@ li {
         normal,
         exit 0% exit 80%;
     }
+  }
+}
+
+@keyframes rise {
+  from {
+    background-size: 50% 0;
+  }
+}
+
+// From behind the photo
+@keyframes slide-out {
+  from {
+    translate: -8% -8%;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
   }
 }
 

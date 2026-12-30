@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { siGithub } from 'simple-icons';
 import { mainSkills } from '../../../data/skills';
 
@@ -8,7 +8,10 @@ import { mainSkills } from '../../../data/skills';
   styleUrl: './intro.scss',
 })
 export class Intro {
-  protected readonly skills = mainSkills;
+  protected readonly skills = mainSkills.slice(0, 5);
+  /** Shown by the button. */
+  protected readonly moreSkills = mainSkills.slice(5);
+  protected readonly open = signal(false);
   protected readonly links = [
     { name: 'GitHub', url: 'https://github.com/fekry23', icon: siGithub.path },
     {
