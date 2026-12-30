@@ -45,6 +45,13 @@ resource "aws_cloudfront_distribution" "site" {
     compress               = true
   }
 
+  # S3 answers 403 for a missing file, because CloudFront isn't allowed to list the bucket
+  custom_error_response {
+    error_code         = 403
+    response_code      = 404
+    response_page_path = "/404/index.html"
+  }
+
   restrictions {
     geo_restriction {
       restriction_type = "none"
