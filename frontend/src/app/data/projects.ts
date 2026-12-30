@@ -23,18 +23,18 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'This website',
-    status: 'In progress',
+    status: 'Live',
     summary:
-      'A static site that will run on AWS, set up with Terraform. GitHub Actions will publish each change without storing any AWS keys.',
+      'A static site on AWS, built with Terraform and deployed by GitHub Actions, with no stored AWS keys.',
     tools: ['Angular', 'Terraform', 'S3', 'CloudFront', 'GitHub Actions'],
     preview: 'website-architecture-preview.webp',
     diagrams: [
       {
         file: 'website-architecture.webp',
         caption: 'How visitors reach the site, and how I update it',
-        alt: 'A visitor goes through Route 53 and CloudFront to files in S3. Separately, Terraform creates the AWS setup, and GitHub Actions uses an IAM role to upload new files to S3.',
+        alt: 'A visitor opens CloudFront, which gets the page from S3. Separately, Terraform creates the AWS setup, and GitHub Actions uses an IAM role to upload new files to S3 and clear the CloudFront cache. Route 53 and Certificate Manager are marked as planned.',
         width: 2212,
-        height: 1462,
+        height: 1500,
       },
     ],
     repoUrl: 'https://github.com/fekry23/portfolio',
@@ -42,8 +42,7 @@ export const projects: Project[] = [
   {
     name: 'Uptime checker on Kubernetes',
     status: 'Planned',
-    summary:
-      'A small app that checks websites and sends an alert when one goes down. It will run on Amazon EKS, with Argo CD deploying every change from Git.',
+    summary: 'Checks websites and sends an alert when one goes down.',
     tools: ['EKS', 'Argo CD', 'Helm', 'Terraform', 'GitHub Actions'],
     preview: 'uptime-aws-network-preview.webp',
     diagrams: [

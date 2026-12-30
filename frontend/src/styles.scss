@@ -96,6 +96,13 @@ a {
   color: var(--accent);
 }
 
+// One sentence under a section name
+.lead {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+  text-wrap: balance;
+}
+
 .huge,
 .large {
   font-weight: 700;

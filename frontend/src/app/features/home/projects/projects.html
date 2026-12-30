@@ -1,5 +1,8 @@
 <section id="projects" class="section">
   <h2>Projects</h2>
+  <p class="lead medium">
+    Personal projects where I build on AWS from scratch, with the code and diagrams to show how.
+  </p>
   <div class="gallery">
     @for (project of projects; track project.name) {
       <article>
@@ -9,6 +12,9 @@
             [alt]="'Open the diagrams for ' + project.name"
             loading="lazy"
           />
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7" />
+          </svg>
         </button>
         <div class="heading">
           <h3 class="medium">{{ project.name }}</h3>
@@ -16,14 +22,9 @@
         </div>
         <p>{{ project.summary }}</p>
         <p class="quiet">{{ project.tools.join(', ') }}</p>
-        <p class="actions">
-          <button type="button" (click)="viewer.showModal()">View architecture</button>
-          @if (project.repoUrl) {
-            <a [href]="project.repoUrl">View code</a>
-          } @else {
-            <span class="quiet">Code coming soon</span>
-          }
-        </p>
+        @if (project.repoUrl) {
+          <p class="code"><a [href]="project.repoUrl">View code</a></p>
+        }
 
         <!-- Keyboard users close it with Escape or the Close button. -->
         <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
