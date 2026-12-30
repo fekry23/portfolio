@@ -21,7 +21,7 @@ export const school = { name: 'Multimedia University', place: 'Cyberjaya, Malays
 export const education: Credential[] = [
   {
     title: 'Bachelor of Computer Science (Hons)',
-    detail: 'Software Engineering, CGPA 3.57',
+    detail: 'Software Engineering, CGPA\u00a03.57',
   },
   {
     title: 'Diploma in Information Technology',

@@ -88,3 +88,45 @@ svg {
 .quiet {
   color: var(--quiet);
 }
+
+// Phones: smaller text, so most lines fit without wrapping. The school stays the biggest name.
+@media (max-width: 40rem) {
+  .boxes {
+    --medium: 1.125rem;
+
+    gap: 1rem;
+  }
+
+  .certs {
+    gap: 1rem;
+  }
+
+  .stop {
+    --dot: calc(0.625rem + var(--medium) * 0.65);
+
+    padding-block: 0.625rem;
+  }
+
+  .school {
+    --medium: 1.375rem;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .stop p,
+  .cert p {
+    font-size: 1rem;
+  }
+
+  .quiet {
+    margin-top: 0.125rem;
+  }
+
+  .school p {
+    color: var(--quiet);
+  }
+}
