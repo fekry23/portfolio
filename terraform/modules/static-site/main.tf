@@ -29,6 +29,7 @@ data "aws_cloudfront_cache_policy" "optimized" {
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   default_root_object = "index.html"
+  price_class         = "PriceClass_200" # leaves out the most expensive regions, keeps Asia
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
