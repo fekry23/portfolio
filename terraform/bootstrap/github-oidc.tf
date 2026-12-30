@@ -33,8 +33,3 @@ resource "aws_iam_role" "github_deploy" {
   description        = "Lets GitHub Actions deploy the portfolio from the main branch"
   assume_role_policy = data.aws_iam_policy_document.github_trust.json
 }
-
-output "github_deploy_role_arn" {
-  description = "Role that the GitHub Actions workflow signs in to"
-  value       = aws_iam_role.github_deploy.arn
-}
