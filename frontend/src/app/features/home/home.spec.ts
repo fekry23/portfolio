@@ -5,7 +5,6 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
 import { experience } from '../../data/experience';
 import { projects } from '../../data/projects';
-import { Footer } from '../../layout/footer/footer';
 import { Header } from '../../layout/header/header';
 
 describe('Home page', () => {
@@ -97,7 +96,6 @@ describe('Home page', () => {
 
   it('highlights the section being read, and Contact at the end of the page', async () => {
     const header = TestBed.createComponent(Header);
-    page.append(TestBed.createComponent(Footer).nativeElement);
     document.body.append(page); // Angular detaches it when another component is created
     await header.whenStable();
     // A window 800px tall, and sections 1000px tall except Contact, which is too short to reach the top
@@ -130,7 +128,6 @@ describe('Home page', () => {
     const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
     const header = fixture.nativeElement as HTMLElement;
-    page.append(TestBed.createComponent(Footer).nativeElement);
     const links = [...header.querySelectorAll('nav a')].map((a) => a.getAttribute('href')!);
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) expect(page.querySelector(link), link).not.toBeNull();
