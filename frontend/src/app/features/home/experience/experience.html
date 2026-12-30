@@ -2,29 +2,52 @@
   <h2>Experience</h2>
   <!-- One wrapper, so the line between jobs stays joined as they scroll in -->
   <div class="jobs">
-    <button type="button" (click)="toggleAll()">
+    <p class="lead medium">
+      I’ve worked where reliability matters most: telecoms, banking and public security.
+    </p>
+    <button type="button" class="all" (click)="toggleAll()">
       {{ allOpen() ? 'Collapse all' : 'Expand all' }}
     </button>
     @for (job of jobs; track job.company) {
       <details #row [open]="$first" (toggle)="allOpen.set(everyRowOpen())">
         <summary>
           <h3 class="large">{{ job.company }}</h3>
-          <p>
-            <span class="title">{{ job.title }}</span>
-            <span class="dates">{{ job.dates }}</span>
-          </p>
+          <p class="about">{{ job.about }}</p>
+          <div class="role">
+            <p class="title">
+              {{ job.title }}
+              @if (job.current) {
+                <span class="present">Present</span>
+              }
+            </p>
+            <p class="dates">{{ job.dates }}</p>
+          </div>
         </summary>
         <div class="body">
           <p class="quiet">{{ job.summary }}</p>
           @if (job.results.length) {
-            <ul>
-              @for (result of job.results; track result.title) {
-                <li>
-                  <h4 class="medium">{{ result.title }}</h4>
-                  <p class="quiet">{{ result.detail }}</p>
-                </li>
+            @let more = showingMore().includes(job.company);
+            <div>
+              <ul>
+                @for (result of job.results; track result.title) {
+                  <li [hidden]="$index >= limit && !more">
+                    <h4 class="medium">{{ result.title }}</h4>
+                    <p class="quiet">{{ result.detail }}</p>
+                  </li>
+                }
+              </ul>
+              @if (job.results.length > limit) {
+                <button
+                  type="button"
+                  class="more"
+                  [attr.aria-expanded]="more"
+                  (click)="toggleMore(job.company)"
+                >
+                  {{ more ? 'Show less' : job.results.length - limit + ' more' }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
               }
-            </ul>
+            </div>
           }
         </div>
       </details>
