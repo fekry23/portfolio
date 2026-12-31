@@ -51,6 +51,13 @@ data "aws_iam_policy_document" "plan_permissions" {
     actions   = ["route53:Get*", "route53:List*"]
     resources = ["arn:aws:route53:::hostedzone/*"]
   }
+
+  statement {
+    sid       = "ReadACM"
+    effect    = "Allow"
+    actions   = ["acm:DescribeCertificate", "acm:ListTagsForCertificate"]
+    resources = ["arn:aws:acm:us-east-1:*:certificate/*"]
+  }
 }
 
 resource "aws_iam_role_policy" "plan_permissions" {
