@@ -56,7 +56,7 @@ data "aws_iam_policy_document" "plan_permissions" {
     sid       = "ReadACM"
     effect    = "Allow"
     actions   = ["acm:DescribeCertificate", "acm:ListTagsForCertificate"]
-    resources = ["arn:aws:acm:us-east-1:988436493136:certificate/*"]
+    resources = ["arn:aws:acm:us-east-1:*:certificate/*"]
   }
 }
 
