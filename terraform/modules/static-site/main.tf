@@ -28,6 +28,7 @@ data "aws_cloudfront_cache_policy" "optimized" {
 
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
+  aliases             = var.domain_names
   default_root_object = "index.html"
   price_class         = "PriceClass_200" # leaves out the most expensive regions, keeps Asia
 
@@ -60,7 +61,9 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = var.certificate_arn
+    ssl_support_method       = "sni-only" # the other option costs about $600 a month
+    minimum_protocol_version = "TLSv1.2_2025"
   }
 }
 

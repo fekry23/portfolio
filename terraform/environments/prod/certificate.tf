@@ -1,8 +1,8 @@
 # CloudFront only accepts certificates from us-east-1
 resource "aws_acm_certificate" "site" {
   region                    = "us-east-1"
-  domain_name               = "fekrysaharudins.com"
-  subject_alternative_names = ["www.fekrysaharudins.com"]
+  domain_name               = local.domain_names[0]
+  subject_alternative_names = local.domain_names
   validation_method         = "DNS"
 
   # Make the new certificate before removing the old one
