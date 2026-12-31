@@ -130,9 +130,47 @@ a {
   line-height: 1.3;
 }
 
+// Green label with a pulsing dot, for what's happening now
+.badge {
+  padding: 0.125rem 0.625rem;
+  background: light-dark(#dcf5e7, #12372a);
+  border-radius: 99rem;
+  color: light-dark(#0b6b3a, #6ee7a8);
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.3rem;
+    background: currentColor;
+    border-radius: 50%;
+    vertical-align: 0.1em;
+    animation: pulse 2s ease-out infinite;
+  }
+}
+
+// A ring grows out of the dot and fades, then rests before the next one.
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 0.35rem transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .badge::before {
+    animation: none;
   }
 }
 

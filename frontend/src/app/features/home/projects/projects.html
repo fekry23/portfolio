@@ -18,7 +18,7 @@
         </button>
         <div class="heading">
           <h3 class="medium">{{ project.name }}</h3>
-          <p class="quiet">{{ project.status }}</p>
+          <p [class]="project.status === 'Live' ? 'badge' : 'quiet'">{{ project.status }}</p>
         </div>
         <p>{{ project.summary }}</p>
         <p class="quiet">{{ project.tools.join(', ') }}</p>
