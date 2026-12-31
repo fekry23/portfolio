@@ -1,0 +1,2 @@
+# Same line endings on Windows and GitHub, or Terraform sees a change
+terraform/**/*.js text eol=lf

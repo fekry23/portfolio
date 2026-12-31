@@ -30,7 +30,7 @@ data "aws_iam_policy_document" "plan_permissions" {
   statement {
     sid       = "ReadCloudFront"
     effect    = "Allow"
-    actions   = ["cloudfront:Get*", "cloudfront:List*"]
+    actions   = ["cloudfront:DescribeFunction", "cloudfront:Get*", "cloudfront:List*"]
     resources = ["*"]
   }
 
