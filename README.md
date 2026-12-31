@@ -108,4 +108,4 @@ Bucket names, IDs and the domain belong to this site, so change them before usin
 
 ## License
 
-The code is available under the [MIT License](LICENSE). My photo and personal details aren't included.
+The [MIT License](LICENSE) covers the code only. My photo (`frontend/public/portrait.webp`) and personal details are all rights reserved.
