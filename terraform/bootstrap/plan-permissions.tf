@@ -42,6 +42,7 @@ data "aws_iam_policy_document" "plan_permissions" {
       aws_iam_openid_connect_provider.github.arn,
       aws_iam_role.github_deploy.arn,
       aws_iam_role.github_plan.arn,
+      aws_iam_role.github_apply.arn,
     ]
   }
 

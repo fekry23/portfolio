@@ -13,7 +13,7 @@ Run these in `frontend/` before every push:
 - Experience, skills, projects and education content lives in `frontend/src/app/data`. Change it there, not in the templates.
 - Never commit secrets, AWS keys, `.tfvars` files or Terraform state.
 - Never add client names, internal project names or anything confidential from work.
-- I write the Terraform and run `terraform apply` myself. Explain and review it, but don't apply it.
+- GitHub Actions applies `terraform/environments/prod` after I approve the plan. I apply `terraform/bootstrap` by hand. Don't apply or approve either one for me.
 - AWS region is `ap-south-1`. Use `us-east-1` only for services that need it.
 
 ## Git

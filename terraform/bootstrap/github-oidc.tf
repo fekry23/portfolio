@@ -30,7 +30,7 @@ data "aws_iam_policy_document" "github_trust" {
   }
 }
 
-# Who can sign in to the plan role: only pull requests
+# Who can sign in to the plan role: pull requests and the main branch
 data "aws_iam_policy_document" "github_plan_trust" {
   statement {
     effect  = "Allow"
@@ -47,11 +47,39 @@ data "aws_iam_policy_document" "github_plan_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
-    # Only pull requests in this repo. The numbers are GitHub's permanent IDs.
+    # The numbers are GitHub's permanent IDs
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:fekry23@73611267/portfolio@1514663020:pull_request"]
+      values = [
+        "repo:fekry23@73611267/portfolio@1514663020:pull_request",
+        "repo:fekry23@73611267/portfolio@1514663020:ref:refs/heads/main",
+      ]
+    }
+  }
+}
+
+# Who can sign in to the apply role: only jobs that were approved in the production environment
+data "aws_iam_policy_document" "github_apply_trust" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:fekry23@73611267/portfolio@1514663020:environment:production"]
     }
   }
 }
@@ -64,6 +92,12 @@ resource "aws_iam_role" "github_deploy" {
 
 resource "aws_iam_role" "github_plan" {
   name               = "portfolio-github-plan"
-  description        = "Lets GitHub Actions run terraform plan on pull requests"
+  description        = "Lets GitHub Actions run terraform plan"
   assume_role_policy = data.aws_iam_policy_document.github_plan_trust.json
+}
+
+resource "aws_iam_role" "github_apply" {
+  name               = "portfolio-github-apply"
+  description        = "Lets GitHub Actions run terraform apply for prod after approval"
+  assume_role_policy = data.aws_iam_policy_document.github_apply_trust.json
 }

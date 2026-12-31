@@ -1,0 +1,111 @@
+name: Terraform apply
+
+# Prod only. Bootstrap creates the roles used here, so it's applied by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/environments/prod/**"
+      - "terraform/modules/**"
+      - ".github/workflows/terraform-apply.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time, so two runs can't change AWS together
+concurrency:
+  group: terraform-apply
+
+defaults:
+  run:
+    working-directory: terraform/environments/prod
+
+jobs:
+  # 1. Show what would change (read-only role)
+  plan:
+    name: Plan prod
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      exitcode: ${{ steps.plan.outputs.exitcode }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::988436493136:role/portfolio-github-plan
+          aws-region: ap-south-1
+
+      # Exit code 0 means nothing to change, 2 means there are changes to approve
+      - name: Plan
+        id: plan
+        run: |
+          terraform init -input=false
+          terraform plan -lock=false -input=false -detailed-exitcode -out=tfplan
+
+      - name: Show plan in the run summary
+        run: |
+          {
+            echo '```'
+            terraform show -no-color tfplan
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # This repo is public, so anyone can download this. Fine while the state holds no secrets.
+      - name: Save plan
+        if: steps.plan.outputs.exitcode == '2'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tfplan
+          path: terraform/environments/prod/tfplan
+          retention-days: 1
+          if-no-files-found: error
+
+  # 2. Wait for approval, then apply exactly that plan
+  apply:
+    name: Apply prod
+    needs: plan
+    if: needs.plan.outputs.exitcode == '2'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::988436493136:role/portfolio-github-apply
+          aws-region: ap-south-1
+
+      - name: Download plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tfplan
+          path: terraform/environments/prod
+
+      # Terraform refuses this plan if the state has changed since it was made
+      - name: Apply
+        run: |
+          terraform init -input=false
+          terraform apply -input=false tfplan

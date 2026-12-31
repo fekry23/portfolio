@@ -3,16 +3,6 @@ output "site_url" {
   value       = "https://${var.domain_names[0]}"
 }
 
-output "bucket_arn" {
-  description = "ARN of the S3 bucket"
-  value       = aws_s3_bucket.site.arn
-}
-
-output "distribution_arn" {
-  description = "ARN of the CloudFront distribution"
-  value       = aws_cloudfront_distribution.site.arn
-}
-
 output "distribution_domain_name" {
   description = "CloudFront address that DNS records point to"
   value       = aws_cloudfront_distribution.site.domain_name
