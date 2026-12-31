@@ -26,13 +26,13 @@ export const projects: Project[] = [
     status: 'Live',
     summary:
       'A static site on AWS, built with Terraform and deployed by GitHub Actions, with no stored AWS keys.',
-    tools: ['Angular', 'Terraform', 'S3', 'CloudFront', 'GitHub Actions'],
+    tools: ['Angular', 'Terraform', 'S3', 'CloudFront', 'Route 53', 'GitHub Actions'],
     preview: 'website-architecture-preview.webp',
     diagrams: [
       {
         file: 'website-architecture.webp',
         caption: 'How visitors reach the site, and how I update it',
-        alt: 'A visitor opens CloudFront, which gets the page from S3. Separately, Terraform creates the AWS setup, and GitHub Actions uses an IAM role to upload new files to S3 and clear the CloudFront cache. Route 53 and Certificate Manager are marked as planned.',
+        alt: 'A visitor opens fekrysaharudins.com. Route 53 points the domain to CloudFront, which uses a certificate from Certificate Manager for HTTPS and gets the page from S3. Separately, Terraform creates the AWS setup, and GitHub Actions uses an IAM role to upload new files to S3 and clear the CloudFront cache.',
         width: 2212,
         height: 1500,
       },

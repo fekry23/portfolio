@@ -26,6 +26,13 @@ data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
 
+resource "aws_cloudfront_function" "www_redirect" {
+  name    = "${var.bucket_name}-www-redirect"
+  comment = "Sends www to the main domain"
+  runtime = "cloudfront-js-2.0"
+  code    = file("${path.module}/www-redirect.js")
+}
+
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   aliases             = var.domain_names
@@ -45,6 +52,11 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods         = ["GET", "HEAD"]
     cache_policy_id        = data.aws_cloudfront_cache_policy.optimized.id
     compress               = true
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.www_redirect.arn
+    }
   }
 
   # S3 answers 403 for a missing file, because CloudFront isn't allowed to list the bucket
