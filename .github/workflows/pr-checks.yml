@@ -70,3 +70,43 @@ jobs:
         run: |
           terraform -chdir=environments/prod init -backend=false -input=false
           terraform -chdir=environments/prod validate
+
+  # 3. Show what would change in AWS (read-only role, so it can't apply)
+  plan:
+    name: Terraform plan
+    needs: terraform
+    # PRs from forks can't sign in to AWS, so skip them
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::988436493136:role/portfolio-github-plan
+          aws-region: ap-south-1
+
+      # -lock=false: the role can't write the lock file, and a plan changes nothing
+      - name: Plan bootstrap
+        run: |
+          terraform -chdir=bootstrap init -input=false
+          terraform -chdir=bootstrap plan -lock=false -input=false
+
+      - name: Plan prod
+        run: |
+          terraform -chdir=environments/prod init -input=false
+          terraform -chdir=environments/prod plan -lock=false -input=false
