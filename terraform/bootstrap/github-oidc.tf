@@ -1,8 +1,10 @@
+# Lets GitHub Actions sign in to AWS without stored keys (OIDC)
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
   client_id_list = ["sts.amazonaws.com"]
 }
 
+# Who can sign in to the deploy role: only the main branch
 data "aws_iam_policy_document" "github_trust" {
   statement {
     effect  = "Allow"
@@ -28,8 +30,40 @@ data "aws_iam_policy_document" "github_trust" {
   }
 }
 
+# Who can sign in to the plan role: only pull requests
+data "aws_iam_policy_document" "github_plan_trust" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    # Only pull requests in this repo. The numbers are GitHub's permanent IDs.
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:fekry23@73611267/portfolio@1514663020:pull_request"]
+    }
+  }
+}
+
 resource "aws_iam_role" "github_deploy" {
   name               = "portfolio-github-deploy"
   description        = "Lets GitHub Actions deploy the portfolio from the main branch"
   assume_role_policy = data.aws_iam_policy_document.github_trust.json
+}
+
+resource "aws_iam_role" "github_plan" {
+  name               = "portfolio-github-plan"
+  description        = "Lets GitHub Actions run terraform plan on pull requests"
+  assume_role_policy = data.aws_iam_policy_document.github_plan_trust.json
 }
