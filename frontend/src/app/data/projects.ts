@@ -32,7 +32,7 @@ export const projects: Project[] = [
       {
         file: 'website-architecture.webp',
         caption: 'How visitors reach the site, and how I update it',
-        alt: 'A visitor opens fekrysaharudins.com. Route 53 points the domain to CloudFront, which uses a certificate from Certificate Manager for HTTPS and gets the page from S3. Separately, Terraform creates the AWS setup, and GitHub Actions uses an IAM role to upload new files to S3 and clear the CloudFront cache.',
+        alt: "A visitor's browser asks Route 53 for the address of fekrysaharudins.com, then opens CloudFront, which uses a certificate from Certificate Manager and gets the page from S3. When I merge a change, GitHub Actions uses an IAM role to upload new files to S3 and clear the CloudFront cache. For AWS changes, I approve the plan and Terraform updates AWS.",
         width: 2212,
         height: 1500,
       },
