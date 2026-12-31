@@ -174,11 +174,32 @@ figure + figure {
   dialog[open] {
     animation: open 0.25s ease-out;
   }
+
+  dialog.closing {
+    animation: close 0.2s ease-in forwards;
+
+    &::backdrop {
+      animation: fade 0.2s ease-in forwards;
+    }
+  }
 }
 
 @keyframes open {
   from {
     opacity: 0;
     translate: 0 1rem;
+  }
+}
+
+@keyframes close {
+  to {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
   }
 }

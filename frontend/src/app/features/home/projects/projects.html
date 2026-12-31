@@ -32,10 +32,11 @@
           #viewer
           [attr.aria-label]="project.name + ' diagrams'"
           (click)="closeFromOutside($event, viewer)"
+          (cancel)="$event.preventDefault(); close(viewer)"
         >
           <div class="bar">
             <p class="medium">{{ project.name }}</p>
-            <button type="button" (click)="viewer.close()">Close</button>
+            <button type="button" (click)="close(viewer)">Close</button>
           </div>
           @for (diagram of project.diagrams; track diagram.file) {
             <figure>

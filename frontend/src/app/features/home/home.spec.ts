@@ -95,14 +95,21 @@ describe('Home page', () => {
     for (const image of images) expect(image.getAttribute('alt')).toBeTruthy();
   });
 
-  it('closes a diagram when clicking outside it, but not inside', () => {
+  it('closes a diagram when clicking outside it, but not inside, after its animation', async () => {
     const viewer = page.querySelector('dialog')!;
+    let finish!: (animation: Animation) => void;
+    const finished = new Promise<Animation>((resolve) => (finish = resolve));
     viewer.close = vi.fn();
+    viewer.getAnimations = () => [{ finished } as Animation];
     vi.spyOn(viewer, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 200));
     viewer.dispatchEvent(new MouseEvent('click', { clientX: 150, clientY: 150 }));
     expect(viewer.close).not.toHaveBeenCalled();
     viewer.dispatchEvent(new MouseEvent('click', { clientX: 50, clientY: 150 }));
-    expect(viewer.close).toHaveBeenCalledOnce();
+    expect(viewer.classList).toContain('closing');
+    expect(viewer.close).not.toHaveBeenCalled();
+    finish({} as Animation);
+    await vi.waitFor(() => expect(viewer.close).toHaveBeenCalledOnce());
+    expect(viewer.classList).not.toContain('closing');
   });
 
   it('switches the theme and remembers it', () => {
