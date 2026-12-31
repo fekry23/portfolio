@@ -75,6 +75,8 @@ jobs:
   plan:
     name: Terraform plan
     needs: terraform
+    # PRs from forks can't sign in to AWS, so skip them
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
