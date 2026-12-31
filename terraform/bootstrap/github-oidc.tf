@@ -67,9 +67,3 @@ resource "aws_iam_role" "github_plan" {
   description        = "Lets GitHub Actions run terraform plan on pull requests"
   assume_role_policy = data.aws_iam_policy_document.github_plan_trust.json
 }
-
-# Read-only, because pull request code hasn't been reviewed yet
-resource "aws_iam_role_policy_attachment" "github_plan_read_only" {
-  role       = aws_iam_role.github_plan.name
-  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
-}
