@@ -44,6 +44,13 @@ data "aws_iam_policy_document" "plan_permissions" {
       aws_iam_role.github_plan.arn,
     ]
   }
+
+  statement {
+    sid       = "ReadRoute53"
+    effect    = "Allow"
+    actions   = ["route53:Get*", "route53:List*"]
+    resources = ["arn:aws:route53:::hostedzone/*"]
+  }
 }
 
 resource "aws_iam_role_policy" "plan_permissions" {
