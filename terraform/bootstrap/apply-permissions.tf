@@ -1,5 +1,5 @@
 # What terraform apply may change in prod. Left out on purpose, so do these by hand:
-# IAM, deleting the bucket, domain or distribution, and making the bucket public.
+# IAM, deleting the bucket, domain or distribution, and turning off the bucket's public access block.
 data "aws_iam_policy_document" "apply_permissions" {
   # Apply reads everything that plan reads
   source_policy_documents = [data.aws_iam_policy_document.plan_permissions.json]
@@ -57,6 +57,13 @@ data "aws_iam_policy_document" "apply_permissions" {
     effect    = "Allow"
     actions   = ["route53:ChangeResourceRecordSets"]
     resources = ["arn:aws:route53:::hostedzone/Z07821201RLGB0RLDZJRV"]
+
+    # Only the records that point to the site, not the ones that renew the certificate
+    condition {
+      test     = "ForAllValues:StringEquals"
+      variable = "route53:ChangeResourceRecordSetsRecordTypes"
+      values   = ["A"]
+    }
   }
 
   statement {
