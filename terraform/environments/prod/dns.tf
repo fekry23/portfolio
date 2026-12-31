@@ -4,7 +4,7 @@ locals {
 
 # A new zone gets different nameservers, which would take the site offline
 resource "aws_route53_zone" "main" {
-  name = "fekrysaharudins.com"
+  name = local.domain_names[0]
 
   lifecycle {
     prevent_destroy = true
