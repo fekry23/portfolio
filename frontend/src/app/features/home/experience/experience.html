@@ -10,7 +10,7 @@
     </button>
     @for (job of jobs; track job.company) {
       <details #row [open]="$first" (toggle)="allOpen.set(everyRowOpen())">
-        <summary>
+        <summary (click)="$event.preventDefault(); toggle(row)">
           <h3 class="large">{{ job.company }}</h3>
           <p class="about">{{ job.about }}</p>
           <div class="role">
@@ -23,32 +23,36 @@
             <p class="dates">{{ job.dates }}</p>
           </div>
         </summary>
-        <div class="body">
-          <p class="quiet">{{ job.summary }}</p>
-          @if (job.results.length) {
-            @let more = showingMore().includes(job.company);
-            <div>
-              <ul>
-                @for (result of job.results; track result.title) {
-                  <li [hidden]="$index >= limit && !more">
-                    <h4 class="medium">{{ result.title }}</h4>
-                    <p class="quiet">{{ result.detail }}</p>
-                  </li>
+        <div class="fold">
+          <div class="body">
+            <p class="quiet">{{ job.summary }}</p>
+            @if (job.results.length) {
+              @let more = showingMore().includes(job.company);
+              <div>
+                <ul>
+                  @for (result of job.results; track result.title) {
+                    <li [hidden]="$index >= limit && !more">
+                      <div>
+                        <h4 class="medium">{{ result.title }}</h4>
+                        <p class="quiet">{{ result.detail }}</p>
+                      </div>
+                    </li>
+                  }
+                </ul>
+                @if (job.results.length > limit) {
+                  <button
+                    type="button"
+                    class="more"
+                    [attr.aria-expanded]="more"
+                    (click)="toggleMore(job.company)"
+                  >
+                    {{ more ? 'Show less' : job.results.length - limit + ' more' }}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
                 }
-              </ul>
-              @if (job.results.length > limit) {
-                <button
-                  type="button"
-                  class="more"
-                  [attr.aria-expanded]="more"
-                  (click)="toggleMore(job.company)"
-                >
-                  {{ more ? 'Show less' : job.results.length - limit + ' more' }}
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                </button>
-              }
-            </div>
-          }
+              </div>
+            }
+          </div>
         </div>
       </details>
     }

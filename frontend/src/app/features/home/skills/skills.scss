@@ -11,18 +11,16 @@ ul {
 }
 
 li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 
   // Not a grid gap, because that can't fold away with the skill
   &:not(:first-child) {
     margin-top: 0.75rem;
   }
-}
-
-li[hidden] {
-  display: none;
 }
 
 svg {

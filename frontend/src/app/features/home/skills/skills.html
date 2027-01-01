@@ -8,8 +8,10 @@
         <ul>
           @for (skill of group.skills; track skill.name) {
             <li [hidden]="$index >= limit && !open">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
-              {{ skill.name }}
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="skill.icon" /></svg>
+                {{ skill.name }}
+              </div>
             </li>
           }
         </ul>

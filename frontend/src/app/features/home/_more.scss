@@ -38,29 +38,30 @@
   }
 }
 
-@mixin folded {
-  height: 0;
-  margin-top: 0;
-  opacity: 0;
-}
-
-// Items with the hidden attribute fold away. Space them with margin-top, because a grid gap can't
-// fold, and include this after that margin, so the folded one wins.
+// Items with the hidden attribute fold away. Each needs one child, which the grid row squeezes to
+// nothing: Safari can animate that, but not an automatic height. Space the items with margin-top,
+// because a gap can't fold, and include this after that margin, so the folded one wins.
 @mixin folding {
-  @media (prefers-reduced-motion: no-preference) {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  > * {
+    min-height: 0;
     overflow: clip;
+  }
+
+  &[hidden] {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     transition:
-      height 0.3s ease,
+      grid-template-rows 0.3s ease,
       margin-top 0.3s ease,
       opacity 0.3s ease,
-      display 0.3s allow-discrete;
-
-    &[hidden] {
-      @include folded;
-    }
-
-    @starting-style {
-      @include folded;
-    }
+      visibility 0.3s;
   }
 }

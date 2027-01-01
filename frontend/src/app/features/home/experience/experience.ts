@@ -16,8 +16,34 @@ export class Experience {
 
   protected toggleAll(): void {
     const open = !this.everyRowOpen();
-    for (const row of this.rows()) row.nativeElement.open = open;
-    this.allOpen.set(open);
+    for (const { nativeElement: row } of this.rows()) {
+      if (this.isOpen(row) !== open) this.toggle(row);
+    }
+  }
+
+  /** Slides a job open or closed. In code, because Safari can't animate to an automatic height in CSS. */
+  protected async toggle(row: HTMLDetailsElement): Promise<void> {
+    const open = !this.isOpen(row);
+    const fold = row.querySelector<HTMLElement>('.fold')!;
+    const from = row.open ? fold.offsetHeight : 0; // part-way, if it is still moving
+    row.open = true;
+    row.classList.toggle('closing', !open);
+    this.allOpen.set(this.everyRowOpen());
+
+    if ('animate' in fold && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const animation of fold.getAnimations()) animation.cancel();
+      const heights = [from, open ? fold.offsetHeight : 0];
+      const frames = heights.map((height) => ({ height: `${height}px`, overflow: 'clip' }));
+      try {
+        await fold.animate(frames, { duration: 350, easing: 'ease' }).finished;
+      } catch {
+        return; // another click took over
+      }
+    }
+    if (!open) {
+      row.open = false;
+      row.classList.remove('closing');
+    }
   }
 
   protected toggleMore(company: string): void {
@@ -27,6 +53,10 @@ export class Experience {
   }
 
   protected everyRowOpen(): boolean {
-    return this.rows().every((row) => row.nativeElement.open);
+    return this.rows().every((row) => this.isOpen(row.nativeElement));
+  }
+
+  private isOpen(row: HTMLDetailsElement): boolean {
+    return row.open && !row.classList.contains('closing');
   }
 }
