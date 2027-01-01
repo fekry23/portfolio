@@ -75,6 +75,49 @@ header nav {
   font-size: clamp(0.9375rem, 2vw, 1.0625rem);
 }
 
+// A moon in the dark and a sun in the light. The moon is the sun's middle, grown and partly covered
+// by a circle in the background color.
+.theme svg {
+  overflow: visible;
+
+  > * {
+    transform-origin: 12px 12px;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.5s;
+    }
+  }
+
+  circle {
+    stroke: none;
+    transform: scale(1.8);
+  }
+
+  .shade {
+    fill: var(--bg);
+    transform: translate(4.5px, -3.5px) scale(1.5);
+  }
+
+  .rays {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+}
+
+:host-context(.light) .theme svg {
+  circle,
+  .rays {
+    opacity: 1;
+    transform: none;
+  }
+
+  .shade {
+    transform: translate(14px, -11px) scale(0);
+  }
+}
+
 // Three bars. When the menu opens, the outer two cross and the middle one fades out.
 .burger {
   display: none;
