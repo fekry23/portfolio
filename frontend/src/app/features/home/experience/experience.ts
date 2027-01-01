@@ -21,6 +21,17 @@ export class Experience {
     }
   }
 
+  protected onRowClick(event: MouseEvent, row: HTMLDetailsElement): void {
+    // Angular replays taps from before the page finished loading (phase 101). Loading put the row back
+    // to how it started, so apply the tap again, without the animation.
+    if (event.eventPhase === 101) {
+      row.open = !row.open;
+      return;
+    }
+    event.preventDefault();
+    this.toggle(row);
+  }
+
   /** Slides a job open or closed. In code, because Safari can't animate to an automatic height in CSS. */
   protected async toggle(row: HTMLDetailsElement): Promise<void> {
     const open = !this.isOpen(row);

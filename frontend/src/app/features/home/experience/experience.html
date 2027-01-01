@@ -10,7 +10,7 @@
     </button>
     @for (job of jobs; track job.company) {
       <details #row [open]="$first" (toggle)="allOpen.set(everyRowOpen())">
-        <summary (click)="$event.preventDefault(); toggle(row)">
+        <summary (click)="onRowClick($event, row)">
           <h3 class="large">{{ job.company }}</h3>
           <p class="about">{{ job.about }}</p>
           <div class="role">

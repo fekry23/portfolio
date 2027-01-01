@@ -73,6 +73,20 @@ describe('Home page', () => {
     vi.unstubAllGlobals();
   });
 
+  it('applies a tap on a job that Angular replays after the page loads', () => {
+    const job = page.querySelectorAll('details')[1];
+    const summary = job.querySelector('summary')!;
+    const tap = new MouseEvent('click', { cancelable: true });
+    tap.preventDefault = () => {
+      throw new Error('not allowed during a replay');
+    };
+    Object.defineProperty(tap, 'eventPhase', { value: 101 });
+    // The browser's own part of the tap is already over by the time it is replayed.
+    summary.addEventListener('click', () => Event.prototype.preventDefault.call(tap));
+    summary.dispatchEvent(tap);
+    expect(job.open).toBe(true);
+  });
+
   it('shows two results per job on phones, and the rest with the more button', async () => {
     const index = experience.findIndex((job) => job.results.length > 2);
     const job = page.querySelectorAll('#experience details')[index];

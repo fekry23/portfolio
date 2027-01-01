@@ -1,10 +1,17 @@
 <header>
-  <button type="button" aria-label="Switch between dark and light" (click)="switchTheme()">
+  <button
+    class="theme"
+    type="button"
+    aria-label="Switch between dark and light"
+    (click)="switchTheme()"
+  >
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="5" />
       <path
+        class="rays"
         d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.100 2.100m11.400 11.400 2.100 2.100m0-15.600-2.100 2.100M6.300 17.700l-2.100 2.100"
       />
+      <circle cx="12" cy="12" r="5" />
+      <circle class="shade" cx="12" cy="12" r="5" />
     </svg>
   </button>
   <button class="burger" type="button" aria-label="Menu" popovertarget="menu">
