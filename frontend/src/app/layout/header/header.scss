@@ -161,11 +161,12 @@ header a {
     display: block;
   }
 
-  // Closed, it keeps the panel's look, so it can roll up before it goes.
+  // Closed, it keeps the panel's look, so it can roll up before it goes. Hidden with visibility,
+  // because Safari can drop a display: none menu before it has rolled up.
   header nav:not(:popover-open) {
     @include panel;
 
-    display: none;
+    visibility: hidden;
     clip-path: inset(0 0 100%);
   }
 
@@ -192,22 +193,16 @@ header:has(nav:popover-open) .burger {
   header nav {
     transition:
       clip-path 0.35s ease,
-      display 0.35s allow-discrete,
+      visibility 0.35s,
       overlay 0.35s allow-discrete;
   }
 
-  header nav:popover-open {
-    @starting-style {
-      clip-path: inset(0 0 100%);
-    }
+  header nav:popover-open a {
+    animation: rise 0.35s ease-out backwards;
 
-    a {
-      animation: rise 0.35s ease-out backwards;
-
-      @for $i from 1 through 5 {
-        &:nth-child(#{$i}) {
-          animation-delay: #{0.05s + $i * 0.05s};
-        }
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.05s + $i * 0.05s};
       }
     }
   }
