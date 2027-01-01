@@ -57,6 +57,22 @@ describe('Home page', () => {
     expect(button.textContent).toContain('Expand all');
   });
 
+  it('keeps a job open until its closing animation ends', async () => {
+    const job = page.querySelector('details')!;
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => (finish = resolve));
+    vi.stubGlobal('matchMedia', () => ({ matches: false })); // jsdom has neither of these
+    Object.assign(job.querySelector('.fold')!, {
+      getAnimations: () => [],
+      animate: () => ({ finished }),
+    });
+    job.querySelector('summary')!.click();
+    expect(job.open).toBe(true);
+    finish();
+    await vi.waitFor(() => expect(job.open).toBe(false));
+    vi.unstubAllGlobals();
+  });
+
   it('shows two results per job on phones, and the rest with the more button', async () => {
     const index = experience.findIndex((job) => job.results.length > 2);
     const job = page.querySelectorAll('#experience details')[index];
